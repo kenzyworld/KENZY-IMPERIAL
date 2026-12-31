@@ -22,7 +22,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -33,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Lock / Mailbox Screen */
     #lock-screen {
       min-height: 100vh;
       display: flex;
@@ -68,960 +66,267 @@
       border-right: 29px solid transparent;
       border-top: 17px solid rgba(143, 29, 44, 0.12);
     }
-    .env-1 { top: 12%; right: 8%; animation-delay: 0s; transform: rotate(-12deg); }
-    .env-2 { top: 20%; left: 7%; animation-delay: 1.4s; transform: rotate(14deg); }
-    .env-3 { bottom: 16%; right: 10%; animation-delay: 2.3s; transform: rotate(9deg); }
-    .env-4 { bottom: 12%; left: 9%; animation-delay: 0.8s; transform: rotate(-15deg); }
+    .env-1 { top: 12%; right: 8%; animation-delay: 0s; --r: -12deg; transform: rotate(-12deg); }
+    .env-2 { top: 20%; left: 7%; animation-delay: 1.4s; --r: 14deg; transform: rotate(14deg); }
+    .env-3 { bottom: 16%; right: 10%; animation-delay: 2.3s; --r: 9deg; transform: rotate(9deg); }
+    .env-4 { bottom: 12%; left: 9%; animation-delay: 0.8s; --r: -15deg; transform: rotate(-15deg); }
 
     @keyframes floatEnv {
       0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
       50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 3deg)); }
     }
 
-    .mailbox-wrap {
-      position: relative;
-      width: 210px;
-      margin: 0 auto 22px;
-    }
+    .mailbox-wrap { position: relative; width: 210px; margin: 0 auto 22px; }
     .mailbox-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--paper);
-      color: var(--crimson);
-      font-family: 'Playfair Display', serif;
-      font-size: 11px;
-      letter-spacing: 2px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143,29,44,0.2);
-      white-space: nowrap;
-      z-index: 3;
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--paper); color: var(--crimson); font-family: 'Playfair Display', serif;
+      font-size: 11px; letter-spacing: 2px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(143,29,44,0.2); white-space: nowrap; z-index: 3;
     }
-    .mailbox-post {
-      width: 26px;
-      height: 56px;
-      background: #6c1b26;
-      margin: -4px auto 0;
-      border-radius: 0 0 8px 8px;
-    }
+    .mailbox-post { width: 26px; height: 56px; background: #6c1b26; margin: -4px auto 0; border-radius: 0 0 8px 8px; }
     .mailbox-body {
       background: linear-gradient(160deg, #a72638 0%, var(--crimson) 60%, var(--crimson-dark) 100%);
-      height: 150px;
-      border-radius: 95px 95px 18px 18px;
-      box-shadow: var(--shadow);
-      position: relative;
-      padding: 36px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
+      height: 150px; border-radius: 95px 95px 18px 18px; box-shadow: var(--shadow);
+      position: relative; padding: 36px 20px 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
     }
     .mailbox-slot {
-      width: 128px;
-      height: 14px;
-      background: #3d0911;
-      border-radius: 999px;
-      position: relative;
-      margin-bottom: 18px;
-      box-shadow: inset 0 3px 6px rgba(0,0,0,0.5);
+      width: 128px; height: 14px; background: #3d0911; border-radius: 999px;
+      position: relative; margin-bottom: 18px; box-shadow: inset 0 3px 6px rgba(0,0,0,0.5);
     }
     .mailbox-letter {
-      width: 84px;
-      height: 52px;
-      background: var(--paper);
-      border-radius: 5px;
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: grid;
-      place-items: center;
-      color: var(--crimson);
-      font-size: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-      transition: transform 0.5s ease;
+      width: 84px; height: 52px; background: var(--paper); border-radius: 5px;
+      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+      display: grid; place-items: center; color: var(--crimson); font-size: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22); transition: transform 0.5s ease;
     }
-    .mailbox-flag {
-      position: absolute;
-      right: -12px;
-      top: 52px;
-      width: 14px;
-      height: 46px;
-      background: var(--gold);
-      border-radius: 4px;
-    }
-    .mailbox-flag::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 24px;
-      height: 13px;
-      background: var(--gold);
-      border-radius: 3px;
-    }
+    .mailbox-flag { position: absolute; right: -12px; top: 52px; width: 14px; height: 46px; background: var(--gold); border-radius: 4px; }
+    .mailbox-flag::after { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 13px; background: var(--gold); border-radius: 3px; }
 
-    .lock-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--crimson);
-      margin-bottom: 14px;
-    }
-
-    .lock-box {
-      width: 100%;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .lock-title { font-size: 1.35rem; font-weight: 700; color: var(--crimson); margin-bottom: 14px; }
+    .lock-box { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
     .password-input {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(143,29,44,0.25);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
-      text-align: center;
-      outline: none;
-      box-shadow: 0 8px 24px rgba(72,18,28,0.06);
-      transition: border-color 0.25s, transform 0.2s;
+      width: 100%; padding: 14px 18px; border-radius: 16px;
+      border: 1.5px solid rgba(143,29,44,0.25); background: var(--paper); color: var(--ink);
+      font-family: 'Cairo', sans-serif; font-size: 1rem; text-align: center; outline: none;
+      box-shadow: 0 8px 24px rgba(72,18,28,0.06); transition: border-color 0.25s, transform 0.2s;
     }
     .password-input:focus { border-color: var(--crimson); transform: translateY(-1px); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #9d2233, var(--crimson-dark));
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 26px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(143,29,44,0.28);
+      background: linear-gradient(135deg, #9d2233, var(--crimson-dark)); color: #fff; border: none;
+      border-radius: 16px; padding: 13px 26px; font-family: 'Cairo', sans-serif; font-size: 1.05rem;
+      font-weight: 700; cursor: pointer; box-shadow: 0 12px 26px rgba(143,29,44,0.28);
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(143,29,44,0.34); }
     .lock-hint { font-size: 0.85rem; color: var(--muted); min-height: 22px; }
 
-    /* Main Experience */
-    #main-app {
-      display: none;
-      max-width: 480px;
-      margin: 0 auto;
-      padding-bottom: 48px;
-    }
+    #main-app { display: none; max-width: 480px; margin: 0 auto; padding-bottom: 48px; }
 
-    /* Stage 1: Sky & Fireworks */
     .sky-hero {
-      position: relative;
-      min-height: 88vh;
+      position: relative; min-height: 88vh;
       background: linear-gradient(180deg, #1b1416 0%, #3a2324 55%, #6e4a3d 100%);
-      color: #fff7ee;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      border-radius: 0 0 36px 36px;
-      box-shadow: var(--shadow);
+      color: #fff7ee; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; overflow: hidden;
+      border-radius: 0 0 36px 36px; box-shadow: var(--shadow);
     }
-    #fireworks-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    #fireworks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .sky-content { position: relative; z-index: 2; padding: 24px; }
     .shooting-star {
-      width: 110px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
-      margin: 0 auto 18px;
-      transform: rotate(-28deg);
-      opacity: 0.85;
-      border-radius: 999px;
+      width: 110px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+      margin: 0 auto 18px; transform: rotate(-28deg); opacity: 0.85; border-radius: 999px;
     }
     .date-display {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.6rem, 10vw, 3.8rem);
-      font-style: italic;
-      letter-spacing: 1px;
-      text-shadow: 0 6px 24px rgba(0,0,0,0.45);
-      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 10vw, 3.8rem);
+      font-style: italic; letter-spacing: 1px; text-shadow: 0 6px 24px rgba(0,0,0,0.45); margin-bottom: 10px;
     }
-    .sky-subtitle {
-      font-family: 'Amiri', serif;
-      font-size: 1.65rem;
-      color: #ffe8d6;
-      margin-bottom: 28px;
-    }
+    .sky-subtitle { font-family: 'Amiri', serif; font-size: 1.65rem; color: #ffe8d6; margin-bottom: 28px; }
     .scroll-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff;
-      padding: 10px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: background 0.25s;
-    }
-    .scroll-pill:hover { background: rgba(255,255,255,0.24); }
-
-    /* Sections */
-    .section {
-      padding: 36px 20px 12px;
-      text-align: center;
-    }
-    .photo-frame {
-      background: var(--paper);
-      padding: 12px;
-      border-radius: 26px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .photo-frame svg {
-      width: 100%;
-      height: auto;
-      border-radius: 18px;
-      display: block;
-    }
-    .quote-ar {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--crimson);
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); color: #fff;
+      padding: 10px 22px; border-radius: 999px; text-decoration: none; font-size: 0.95rem;
     }
 
-    .en-label {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 12px;
-    }
+    .section { padding: 36px 20px 12px; text-align: center; }
+    .photo-frame { background: var(--paper); padding: 12px; border-radius: 26px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .photo-frame svg { width: 100%; height: auto; border-radius: 18px; display: block; }
+    .quote-ar { font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--crimson); margin-bottom: 24px; }
+    .en-label { font-family: 'Playfair Display', serif; font-style: italic; color: var(--muted); font-size: 1rem; margin-bottom: 12px; }
 
-    /* Interactive Envelope */
     .envelope-stage {
-      background: var(--paper);
-      border-radius: 28px;
-      padding: 28px 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(143,29,44,0.12);
+      background: var(--paper); border-radius: 28px; padding: 28px 20px;
+      box-shadow: var(--shadow); border: 1px solid rgba(143,29,44,0.12);
     }
     .envelope-btn {
-      width: 100%;
-      max-width: 320px;
-      height: 195px;
-      margin: 0 auto;
-      background: linear-gradient(155deg, #a62435, var(--crimson-dark));
-      border-radius: 18px;
-      position: relative;
-      cursor: pointer;
-      border: none;
-      box-shadow: 0 16px 32px rgba(104,18,30,0.25);
-      overflow: hidden;
-      transition: transform 0.3s;
+      width: 100%; max-width: 320px; height: 195px; margin: 0 auto;
+      background: linear-gradient(155deg, #a62435, var(--crimson-dark)); border-radius: 18px;
+      position: relative; cursor: pointer; border: none; box-shadow: 0 16px 32px rgba(104,18,30,0.25);
+      overflow: hidden; transition: transform 0.3s;
     }
-    .envelope-btn:hover { transform: scale(1.02); }
     .envelope-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 105px;
-      background: #7c1725;
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top;
-      transition: transform 0.65s ease;
+      position: absolute; top: 0; left: 0; right: 0; height: 105px; background: #7c1725;
+      clip-path: polygon(0 0, 50% 100%, 100% 0); transform-origin: top; transition: transform 0.65s ease;
     }
     .envelope-btn.open .envelope-flap { transform: rotateX(180deg); }
     .envelope-heart {
-      position: relative;
-      z-index: 2;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--paper);
-      color: var(--crimson);
-      display: grid;
-      place-items: center;
-      margin: 48px auto 0;
-      font-size: 24px;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      position: relative; z-index: 2; width: 54px; height: 54px; border-radius: 50%;
+      background: var(--paper); color: var(--crimson); display: grid; place-items: center;
+      margin: 48px auto 0; font-size: 24px; box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      animation: softBeat 1.9s ease-in-out infinite;
     }
-    .envelope-caption {
-      margin-top: 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
+    @keyframes softBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
     }
+    .envelope-caption { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
 
-    /* Letter Card */
     .letter-card {
-      display: none;
-      margin-top: 22px;
-      background: #fffdf9;
-      border: 1px solid rgba(143,29,44,0.18);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: right;
-      box-shadow: 0 14px 32px rgba(72,18,28,0.09);
-      animation: fadeUp 0.6s ease;
+      display: none; margin-top: 22px; background: #fffdf9;
+      border: 1px solid rgba(143,29,44,0.18); border-radius: 24px; padding: 28px 22px;
+      text-align: right; box-shadow: 0 14px 32px rgba(72,18,28,0.09); animation: fadeUp 0.6s ease;
     }
     .letter-card.visible { display: block; }
     .letter-card h2 {
-      font-family: 'Amiri', serif;
-      color: var(--crimson);
-      font-size: 1.8rem;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(143,29,44,0.25);
-      padding-bottom: 8px;
+      font-family: 'Amiri', serif; color: var(--crimson); font-size: 1.8rem;
+      margin-bottom: 14px; border-bottom: 1px dashed rgba(143,29,44,0.25); padding-bottom: 8px;
     }
-    .letter-card p {
-      font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      line-height: 1.95;
-      color: #362226;
-      margin-bottom: 14px;
-    }
+    .letter-card p { font-family: 'Amiri', serif; font-size: 1.25rem; line-height: 1.95; color: #362226; margin-bottom: 14px; }
 
-    /* Extra Message Cards (the 4 new spaces) */
     .message-card {
-      background: var(--paper);
-      border-radius: 28px;
-      padding: 28px 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(143,29,44,0.14);
-      text-align: right;
-      position: relative;
-      overflow: hidden;
+      background: var(--paper); border-radius: 28px; padding: 28px 22px;
+      box-shadow: var(--shadow); border: 1px solid rgba(143,29,44,0.14);
+      text-align: right; position: relative; overflow: hidden;
     }
     .message-card::before {
-      content: "♥";
-      position: absolute;
-      top: 12px;
-      left: 18px;
-      font-size: 2rem;
-      color: rgba(143,29,44,0.08);
-      pointer-events: none;
+      content: "♥"; position: absolute; top: 12px; left: 18px; font-size: 2rem;
+      color: rgba(143,29,44,0.08); pointer-events: none;
     }
-    .message-card .en-label {
-      text-align: center;
-      margin-bottom: 6px;
-    }
+    .message-card .en-label { text-align: center; margin-bottom: 6px; }
     .message-card h3 {
-      font-family: 'Amiri', serif;
-      color: var(--crimson);
-      font-size: 1.6rem;
-      text-align: center;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
+      font-family: 'Amiri', serif; color: var(--crimson); font-size: 1.6rem;
+      text-align: center; margin-bottom: 16px; padding-bottom: 10px;
       border-bottom: 1px dashed rgba(143,29,44,0.22);
     }
-    .message-card p {
-      font-family: 'Amiri', serif;
-      font-size: 1.22rem;
-      line-height: 2;
-      color: #362226;
-      margin-bottom: 12px;
-    }
+    .message-card p { font-family: 'Amiri', serif; font-size: 1.22rem; line-height: 2; color: #362226; margin-bottom: 12px; }
     .message-card p:last-child { margin-bottom: 0; }
 
     .message-card.dark-wish {
       background: linear-gradient(160deg, #4b141d 0%, #6f1a27 55%, #8f1d2c 100%);
-      color: #fff6ee;
-      border-color: rgba(255,255,255,0.15);
+      color: #fff6ee; border-color: rgba(255,255,255,0.15);
     }
     .message-card.dark-wish::before { color: rgba(255,255,255,0.09); }
     .message-card.dark-wish .en-label { color: #f6d5dc; }
-    .message-card.dark-wish h3 {
-      color: #ffe8cf;
-      border-bottom-color: rgba(255,232,207,0.3);
-    }
+    .message-card.dark-wish h3 { color: #ffe8cf; border-bottom-color: rgba(255,232,207,0.3); }
     .message-card.dark-wish p { color: #fff4ec; }
-
-    .en-inline {
-      direction: ltr;
-      display: inline-block;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: #ffe3b3;
-    }
+    .en-inline { direction: ltr; display: inline-block; font-family: 'Playfair Display', serif; font-style: italic; color: #ffe3b3; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Ribbon Banner */
     .ribbon {
-      margin: 28px auto 14px;
-      background: var(--rose-light);
-      color: var(--crimson);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      padding: 12px 18px;
-      border-radius: 14px;
-      border: 1.5px dashed rgba(143,29,44,0.3);
+      margin: 28px auto 14px; background: var(--rose-light); color: var(--crimson);
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem;
+      padding: 12px 18px; border-radius: 14px; border: 1.5px dashed rgba(143,29,44,0.3);
       transform: rotate(-1.5deg);
     }
 
-    /* Pick a Card (LOVE) */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 18px 0 12px;
-    }
-    .tarot-card {
-      aspect-ratio: 2 / 3.1;
-      perspective: 800px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-    .tarot-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 12px; }
+    .tarot-card { aspect-ratio: 2 / 3.1; perspective: 800px; cursor: pointer; background: none; border: none; }
+    .tarot-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .tarot-card.flipped .tarot-inner { transform: rotateY(180deg); }
     .tarot-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       box-shadow: 0 10px 20px rgba(72,18,28,0.14);
     }
     .tarot-back {
-      background: repeating-linear-gradient(
-        45deg,
-        #7f1725,
-        #7f1725 8px,
-        #962131 8px,
-        #962131 16px
-      );
-      color: #ffd6de;
-      border: 2px solid #f7d9de;
-      font-size: 1.4rem;
+      background: repeating-linear-gradient(45deg, #7f1725, #7f1725 8px, #962131 8px, #962131 16px);
+      color: #ffd6de; border: 2px solid #f7d9de; font-size: 1.4rem;
     }
     .tarot-front {
-      background: var(--rose);
-      color: var(--crimson-dark);
-      transform: rotateY(180deg);
-      border: 2px solid #fff;
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
+      background: var(--rose); color: var(--crimson-dark); transform: rotateY(180deg);
+      border: 2px solid #fff; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
     }
     .tarot-front span { font-size: 0.9rem; margin-top: 4px; }
 
-    /* Vinyl Player */
-    .vinyl-box {
-      background: var(--paper);
-      border-radius: 28px;
-      padding: 26px 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(143,29,44,0.12);
-    }
-    .turntable {
-      width: 220px;
-      height: 220px;
-      margin: 12px auto 18px;
-      background: #8f1d2c;
-      border-radius: 24px;
-      padding: 16px;
-      position: relative;
-      box-shadow: inset 0 0 0 3px #f6dce2, 0 14px 26px rgba(72,18,28,0.22);
-      display: grid;
-      place-items: center;
-    }
-    .vinyl {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      background: repeating-radial-gradient(
-        circle at center,
-        #1e191a 0px,
-        #1e191a 4px,
-        #342b2d 5px,
-        #1e191a 7px
-      );
-      display: grid;
-      place-items: center;
-      animation: spin 5s linear infinite;
-      animation-play-state: paused;
-    }
-    .vinyl.playing { animation-play-state: running; }
-    .vinyl-label {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--rose-light);
-      color: var(--crimson);
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-align: center;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .tonearm {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      width: 62px;
-      height: 8px;
-      background: #e8d5b7;
-      border-radius: 999px;
-      transform-origin: right center;
-      transform: rotate(-28deg);
-      transition: transform 0.5s ease;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-    }
-    .turntable.playing .tonearm { transform: rotate(12deg); }
-
-    /* Puzzle Section */
-    .puzzle-box {
-      background: var(--paper);
-      border-radius: 28px;
-      padding: 26px 20px;
-      box-shadow: var(--shadow);
-    }
-    .puzzle-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      min-height: 130px;
-      margin: 18px 0;
-      transition: gap 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .puzzle-box { background: var(--paper); border-radius: 28px; padding: 26px 20px; box-shadow: var(--shadow); }
+    .puzzle-stage { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 130px; margin: 18px 0; transition: gap 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .puzzle-stage.joined { gap: 0px; }
     .puzzle-piece {
-      width: 118px;
-      height: 92px;
-      background: var(--crimson);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-style: italic;
-      border-radius: 18px;
-      position: relative;
+      width: 118px; height: 92px; background: var(--crimson); color: #fff;
+      display: grid; place-items: center; font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-style: italic; border-radius: 18px; position: relative;
       box-shadow: 0 10px 20px rgba(143,29,44,0.22);
     }
-    .puzzle-piece.left::after {
-      content: "♥";
-      position: absolute;
-      left: -14px;
-      width: 32px;
-      height: 32px;
-      background: var(--crimson);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-    }
-    .puzzle-piece.right::before {
-      content: "♥";
-      position: absolute;
-      right: -14px;
-      width: 32px;
-      height: 32px;
-      background: var(--crimson);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-    }
+    .puzzle-piece.left::after { content: "♥"; position: absolute; left: -14px; width: 32px; height: 32px; background: var(--crimson); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+    .puzzle-piece.right::before { content: "♥"; position: absolute; right: -14px; width: 32px; height: 32px; background: var(--crimson); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
 
-    .closing-heart {
-      font-size: 3.2rem;
-      color: var(--crimson);
-      margin: 26px 0 10px;
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
+    .closing-heart { font-size: 3.2rem; color: var(--crimson); margin: 26px 0 10px; animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 
-    /* Mini floating player */
-    .mini-player {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 440px;
-      background: rgba(251, 247, 241, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(143,29,44,0.2);
-      border-radius: 999px;
-      padding: 8px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 12px 30px rgba(45,27,30,0.18);
-      z-index: 50;
-    }
-    .mini-player.visible { display: flex; }
-    .mini-disc {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--crimson);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .mini-meta { flex: 1; text-align: right; font-size: 0.85rem; }
-    .mini-meta strong { display: block; color: var(--crimson); }
-    .mini-btn {
-      background: var(--crimson);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    /* Admin floating back button (only shown when entering site from secret dashboard) */
     #admin-return-btn {
-      display: none;
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 999;
-      background: rgba(22, 15, 18, 0.9);
-      color: #ffd6de;
-      border: 1px solid rgba(255, 214, 222, 0.45);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
+      display: none; position: fixed; top: 14px; left: 14px; z-index: 999;
+      background: rgba(22, 15, 18, 0.9); color: #ffd6de; border: 1px solid rgba(255, 214, 222, 0.45);
+      border-radius: 999px; padding: 8px 16px; font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
 
-    /* Secret Dashboard (1010) */
     #secret-dashboard {
-      display: none;
-      min-height: 100vh;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      color: #f5eef0;
+      display: none; min-height: 100vh; max-width: 680px; margin: 0 auto;
+      padding: 24px 16px 48px; color: #f5eef0;
       background: radial-gradient(circle at top, #2a181e 0%, #160f12 65%, #0e090b 100%);
     }
-    .dash-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .dash-header h2 {
-      font-size: 1.25rem;
-      color: #ffd6de;
-    }
-    .dash-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .dash-btn {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .dash-btn.primary {
-      background: linear-gradient(135deg, #2e7d5b, #1d593f);
-      border-color: rgba(145, 232, 192, 0.45);
-      font-weight: 700;
-    }
-    .dash-btn.danger {
-      background: rgba(143,29,44,0.65);
-      border-color: rgba(231,138,156,0.4);
-    }
-    .dash-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      text-align: right;
-    }
-    .dash-card h3 {
-      font-size: 1rem;
-      color: #ffe8a3;
-      margin-bottom: 10px;
-    }
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .dash-stat {
-      background: rgba(0,0,0,0.28);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .dash-stat span {
-      display: block;
-      font-size: 0.78rem;
-      color: #d6c5c9;
-    }
-    .dash-stat strong {
-      font-size: 0.98rem;
-      color: #fff;
-    }
-    .dash-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.88rem;
-    }
-    .dash-list li {
-      background: rgba(0,0,0,0.24);
-      border-radius: 10px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .dash-list .time-badge {
-      color: #ffd6de;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .dash-empty {
-      color: #bfa9ae;
-      font-size: 0.88rem;
-      text-align: center;
-      padding: 10px 0;
-    }
-    .dash-note {
-      font-size: 0.8rem;
-      color: #c9b5ba;
-      margin-top: 8px;
-      line-height: 1.6;
-    }
+    .dash-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .dash-header h2 { font-size: 1.25rem; color: #ffd6de; }
+    .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dash-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 7px 12px; font-family: 'Cairo', sans-serif; font-size: 0.82rem; cursor: pointer; }
+    .dash-btn.primary { background: linear-gradient(135deg, #2e7d5b, #1d593f); border-color: rgba(145, 232, 192, 0.45); font-weight: 700; }
+    .dash-btn.danger { background: rgba(143,29,44,0.65); border-color: rgba(231,138,156,0.4); }
+    .dash-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px; margin-bottom: 14px; text-align: right; }
+    .dash-card h3 { font-size: 1rem; color: #ffe8a3; margin-bottom: 10px; }
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dash-stat { background: rgba(0,0,0,0.28); border-radius: 12px; padding: 10px 12px; }
+    .dash-stat span { display: block; font-size: 0.78rem; color: #d6c5c9; }
+    .dash-stat strong { font-size: 0.98rem; color: #fff; }
+    .dash-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+    .dash-list li { background: rgba(0,0,0,0.24); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .dash-list .time-badge { color: #ffd6de; font-weight: 700; white-space: nowrap; }
+    .dash-empty { color: #bfa9ae; font-size: 0.88rem; text-align: center; padding: 10px 0; }
+    .dash-note { font-size: 0.8rem; color: #c9b5ba; margin-top: 8px; line-height: 1.6; }
 
-    /* === Living & Interactive Effects === */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 3.5px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--rose), var(--crimson));
-      z-index: 1000;
-      border-radius: 999px;
-      box-shadow: 0 0 8px rgba(231, 138, 156, 0.7);
-      transition: width 0.12s linear;
-    }
-
-    #floating-hearts-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .bg-heart {
-      position: absolute;
-      bottom: -40px;
-      color: var(--rose);
-      opacity: 0;
-      user-select: none;
-      animation: riseHeart linear forwards;
-      filter: drop-shadow(0 2px 6px rgba(143, 29, 44, 0.18));
-    }
-
+    #scroll-progress { position: fixed; top: 0; right: 0; height: 3.5px; width: 0%; background: linear-gradient(90deg, var(--gold), var(--rose), var(--crimson)); z-index: 1000; border-radius: 999px; }
+    #floating-hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .bg-heart { position: absolute; bottom: -40px; color: var(--rose); opacity: 0; user-select: none; animation: riseHeart linear forwards; }
     @keyframes riseHeart {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.42;
-      }
-      50% {
-        transform: translateY(-48vh) translateX(18px) scale(1.05) rotate(12deg);
-        opacity: 0.35;
-      }
-      100% {
-        transform: translateY(-108vh) translateX(-14px) scale(1.15) rotate(-10deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      12% { opacity: 0.42; }
+      50% { transform: translateY(-48vh) translateX(18px) scale(1.05); opacity: 0.35; }
+      100% { transform: translateY(-108vh) translateX(-14px) scale(1.15); opacity: 0; }
     }
-
-    .tap-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      font-size: 20px;
-      user-select: none;
-      animation: popHeart 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
+    .tap-heart { position: fixed; pointer-events: none; z-index: 9999; font-size: 20px; user-select: none; animation: popHeart 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes popHeart {
-      0% {
-        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -75px))) scale(1.25) rotate(var(--rot, 15deg));
-        opacity: 0;
-      }
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -75px))) scale(1.25); opacity: 0; }
     }
+    #lock-screen, #main-app, #secret-dashboard { position: relative; z-index: 2; }
+    .section.reveal-ready { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .section.reveal-ready.in-view { opacity: 1; transform: translateY(0); }
 
-    /* Fix floating envelopes rotation in lock screen */
-    .env-1 { --r: -12deg; }
-    .env-2 { --r: 14deg; }
-    .env-3 { --r: 9deg; }
-    .env-4 { --r: -15deg; }
-
-    /* Ensure content sits above floating hearts layer */
-    #lock-screen, #main-app, #secret-dashboard {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Smooth scroll reveal for sections */
-    .section.reveal-ready {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .section.reveal-ready.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Gentle breathing heartbeat on envelope heart */
-    .envelope-heart {
-      animation: softBeat 1.9s ease-in-out infinite;
-    }
-    @keyframes softBeat {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
-      50% { transform: scale(1.09); box-shadow: 0 10px 24px rgba(231,138,156,0.45); }
-    }
-
-    /* Interactive Love Pulse Button */
-    .pulse-widget {
-      background: linear-gradient(145deg, var(--paper), #fff4f6);
-      border: 1.5px solid rgba(143, 29, 44, 0.14);
-      border-radius: 26px;
-      padding: 20px 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .big-heart-btn {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle at 30% 30%, #ff8da1, var(--crimson));
-      color: #fff;
-      font-size: 2.6rem;
-      display: inline-grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(143, 29, 44, 0.32);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-      animation: heartGlow 2.2s ease-in-out infinite;
-      margin: 6px 0 12px;
-    }
-    .big-heart-btn:active {
-      transform: scale(0.9);
-    }
-    @keyframes heartGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(143,29,44,0.3); }
-      50% { transform: scale(1.07); box-shadow: 0 14px 36px rgba(231,138,156,0.55); }
-    }
-    .pulse-counter-text {
-      font-size: 0.96rem;
-      color: var(--crimson);
-      font-weight: 700;
-    }
-    .pulse-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Live floating hearts shower button */
-    .btn-soft {
-      background: var(--rose-light);
-      color: var(--crimson);
-      border: 1.5px solid rgba(143, 29, 44, 0.22);
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .btn-soft:hover {
-      transform: translateY(-2px);
-      background: #f5c6d0;
-    }
+    .pulse-widget { background: linear-gradient(145deg, var(--paper), #fff4f6); border: 1.5px solid rgba(143, 29, 44, 0.14); border-radius: 26px; padding: 20px 16px; box-shadow: var(--shadow); margin-bottom: 10px; text-align: center; }
+    .big-heart-btn { width: 92px; height: 92px; border-radius: 50%; border: none; background: radial-gradient(circle at 30% 30%, #ff8da1, var(--crimson)); color: #fff; font-size: 2.6rem; display: inline-grid; place-items: center; cursor: pointer; margin: 6px 0 12px; }
+    .pulse-counter-text { font-size: 0.96rem; color: var(--crimson); font-weight: 700; }
+    .pulse-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .btn-soft { background: var(--rose-light); color: var(--crimson); border: 1.5px solid rgba(143, 29, 44, 0.22); border-radius: 999px; padding: 8px 18px; font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
   </style>
-
 </head>
 <body>
   <div id="scroll-progress"></div>
   <div id="floating-hearts-layer" aria-hidden="true"></div>
-
-
-  <!-- Admin return button (only visible in preview mode from dashboard) -->
   <button id="admin-return-btn" type="button">🔒 رجوع للوحة السرية</button>
 
-  <!-- Lock Screen -->
   <section id="lock-screen">
     <div class="floating-env env-1">♥</div>
     <div class="floating-env env-2">♥</div>
@@ -1041,21 +346,13 @@
 
     <h1 class="lock-title">رسالة تهنئة لك يا كنزي ❤️</h1>
     <form class="lock-box" id="unlock-form">
-      <input
-        type="text"
-        id="pass-input"
-        class="password-input"
-        placeholder="اكتبي كلمة السر"
-        autocomplete="off"
-      />
+      <input type="text" id="pass-input" class="password-input" placeholder="اكتبي كلمة السر" autocomplete="off" />
       <button type="submit" class="btn-primary">افتحي</button>
       <div class="lock-hint" id="lock-hint">أي كلمة حلوة بتفتح الرسالة لعيون كنزي ✨</div>
     </form>
   </section>
 
-  <!-- Main Website -->
   <main id="main-app">
-    <!-- Stage 1 -->
     <header class="sky-hero" data-track-section="واجهة البداية (الألعاب النارية)">
       <canvas id="fireworks-canvas"></canvas>
       <div class="sky-content">
@@ -1066,7 +363,6 @@
       </div>
     </header>
 
-    <!-- Stage 2: Editorial Card & Envelope -->
     <section class="section" id="letter-section" data-track-section="رسالة يناير (الظرف)">
       <div class="photo-frame">
         <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مشهد دافئ لبداية سنة جديدة">
@@ -1100,95 +396,52 @@
 
         <article class="letter-card" id="letter-card">
           <h2>إلى كنزي ❤️</h2>
-          <p>
-            في يناير، ومع بداية عام جديد، أحب أبدأ بأغلى وأرقى ما في قلبي لكِ يا كنزي؛ من الحب ما يفوق كل وصف، وأرغب أن أفتتحها بكلمات تليق بقلبك، وإن كنتُ أعلم أن الكلمات مهما بلغت من الجمال لن تستطيع أن تصف مكانتكِ في قلبي.
-          </p>
-          <p>
-            يا كنزي، إن وجودكِ في حياتي من أعظم النعم التي أحمد الله عليها؛ فأنتِ لستِ مجرد شخص أحببته، بل صرتِ قطعة من روحي، وبهجة تتسلل إلى أيامي، ودمعة كلما تأملتها ازددتُ يقيناً بأن بعض عطايا الله لا تأتي على هيئة إنسان، معكِ اكتسبتُ الأيام طعماً آخر، وأصبحت أبسط التفاصيل تحمل من الجمال ما يكفي لتبقى في الذاكرة طويلاً.
-          </p>
-          <p>
-            وفي هذا العام، أدعو الله أن يكتب لكِ ما يشرح ألمكِ، ومن الأقدار أحلاها، وأن يحفظ قلبكِ من كل ما يؤذيه، وأن يجعل لي في أيامكِ نصيباً من السعادة التي تتمنين، وأدعو أن يطيل عمر اللحظات التي تجمعنا، وأن يديم بيننا هذا الود، ويظل أيامنا بلطفه وكرمه، وأن تأخذنا الأعوام إلى أيام طالما تمنيناها.
-          </p>
-          <p>
-            كل عام وأنتِ أجمل ما أحفظ في قلبي، وأغلى من جادت به أقداري، وكل عام وأنا أجدد حبكِ ما جعلني أحمد الله عليكِ ألف مرة؛ فليكن يناير بداية عام جديد، وليبقَ حبكِ أجمل ما لا يتغير مع مرور الأعوام.
-          </p>
+          <p>في يناير، ومع بداية عام جديد، أحب أبدأ بأغلى وأرقى ما في قلبي لكِ يا كنزي؛ من الحب ما يفوق كل وصف، وأرغب أن أفتتحها بكلمات تليق بقلبك، وإن كنتُ أعلم أن الكلمات مهما بلغت من الجمال لن تستطيع أن تصف مكانتكِ في قلبي.</p>
+          <p>يا كنزي، إن وجودكِ في حياتي من أعظم النعم التي أحمد الله عليها؛ فأنتِ لستِ مجرد شخص أحببته، بل صرتِ قطعة من روحي، وبهجة تتسلل إلى أيامي، ودمعة كلما تأملتها ازددتُ يقيناً بأن بعض عطايا الله لا تأتي على هيئة إنسان، معكِ اكتسبتُ الأيام طعماً آخر، وأصبحت أبسط التفاصيل تحمل من الجمال ما يكفي لتبقى في الذاكرة طويلاً.</p>
+          <p>وفي هذا العام، أدعو الله أن يكتب لكِ ما يشرح ألمكِ، ومن الأقدار أحلاها، وأن يحفظ قلبكِ من كل ما يؤذيه، وأن يجعل لي في أيامكِ نصيباً من السعادة التي تتمنين، وأدعو أن يطيل عمر اللحظات التي تجمعنا، وأن يديم بيننا هذا الود، ويظل أيامنا بلطفه وكرمه، وأن تأخذنا الأعوام إلى أيام طالما تمنيناها.</p>
+          <p>كل عام وأنتِ أجمل ما أحفظ في قلبي، وأغلى من جادت به أقداري، وكل عام وأنا أجدد حبكِ ما جعلني أحمد الله عليكِ ألف مرة؛ فليكن يناير بداية عام جديد، وليبقَ حبكِ أجمل ما لا يتغير مع مرور الأعوام.</p>
         </article>
       </div>
     </section>
 
-    <!-- New Section 1 -->
     <section class="section" data-track-section="رسالة: قد إيه غيرتيني ❤️">
       <div class="message-card">
         <div class="en-label">how you changed me</div>
         <h3>قد إيه غيرتيني ❤️</h3>
-        <p>
-          نفسي أفضل أحكيلك قد إيه إنتي غيرتني، وقد إيه وجودك جنبي بيخليني أحس بالأمان أنا بحبك و بحب كلامك، واهتمامك، وطريقتك اللي بتحتويني بيها من غير ما أتكلم. إنتي الشخص الوحيد اللي لما بزعل مجرد صوتك بيهون عليا كل حاجة
-        </p>
-        <p>
-          بحبك بشكل مخلّي الدنيا كلها تهون طالما إنتي معايا. وجودك في حياتي فرق معايا في كل حاجة، بقيت أضحك أكتر، وأطمن أسرع، وأحس إن ليا حد وسند بجد. إنت مش بس حبيبتي، إنتي راحتي وكل الحاجات الحلوة اللي كنت بتمنى ألاقيها وكل يوم بيعدّي بتأكد إن قلبي اختارك صح
-        </p>
-        <p>
-          إنتي النفس اللي بتنفسه، والقلب اللي بعيش بيه. لو غبتي لحظة بتوه، ولو جيتي الدنيا بتنور. بحبك فوق ما تتخيلي
-        </p>
+        <p>نفسي أفضل أحكيلك قد إيه إنتي غيرتني، وقد إيه وجودك جنبي بيخليني أحس بالأمان أنا بحبك و بحب كلامك، واهتمامك، وطريقتك اللي بتحتويني بيها من غير ما أتكلم. إنتي الشخص الوحيد اللي لما بزعل مجرد صوتك بيهون عليا كل حاجة</p>
+        <p>بحبك بشكل مخلّي الدنيا كلها تهون طالما إنتي معايا. وجودك في حياتي فرق معايا في كل حاجة، بقيت أضحك أكتر، وأطمن أسرع، وأحس إن ليا حد وسند بجد. إنت مش بس حبيبتي، إنتي راحتي وكل الحاجات الحلوة اللي كنت بتمنى ألاقيها وكل يوم بيعدّي بتأكد إن قلبي اختارك صح</p>
+        <p>إنتي النفس اللي بتنفسه، والقلب اللي بعيش بيه. لو غبتي لحظة بتوه، ولو جيتي الدنيا بتنور. بحبك فوق ما تتخيلي</p>
       </div>
     </section>
 
-    <!-- Stage 3: Pick a Card (LOVE) -->
     <section class="section" data-track-section="كروت L O V E">
       <div class="ribbon">In your eyes, I found my forever, Kenzy.</div>
       <div class="en-label">pick a card</div>
       <div class="cards-grid" id="cards-grid">
-        <button class="tarot-card" data-letter="L" data-word="Kenzy" type="button">
-          <div class="tarot-inner">
-            <div class="tarot-face tarot-back">♥</div>
-            <div class="tarot-face tarot-front">L<span>♥</span></div>
-          </div>
-        </button>
-        <button class="tarot-card" data-letter="O" data-word="Always" type="button">
-          <div class="tarot-inner">
-            <div class="tarot-face tarot-back">♥</div>
-            <div class="tarot-face tarot-front">O<span>♠</span></div>
-          </div>
-        </button>
-        <button class="tarot-card" data-letter="V" data-word="My" type="button">
-          <div class="tarot-inner">
-            <div class="tarot-face tarot-back">♥</div>
-            <div class="tarot-face tarot-front">V<span>♥</span></div>
-          </div>
-        </button>
-        <button class="tarot-card" data-letter="E" data-word="Heart" type="button">
-          <div class="tarot-inner">
-            <div class="tarot-face tarot-back">♥</div>
-            <div class="tarot-face tarot-front">E<span>♣</span></div>
-          </div>
-        </button>
+        <button class="tarot-card" data-letter="L" data-word="Kenzy" type="button"><div class="tarot-inner"><div class="tarot-face tarot-back">♥</div><div class="tarot-face tarot-front">L<span>♥</span></div></div></button>
+        <button class="tarot-card" data-letter="O" data-word="Always" type="button"><div class="tarot-inner"><div class="tarot-face tarot-back">♥</div><div class="tarot-face tarot-front">O<span>♠</span></div></div></button>
+        <button class="tarot-card" data-letter="V" data-word="My" type="button"><div class="tarot-inner"><div class="tarot-face tarot-back">♥</div><div class="tarot-face tarot-front">V<span>♥</span></div></div></button>
+        <button class="tarot-card" data-letter="E" data-word="Heart" type="button"><div class="tarot-inner"><div class="tarot-face tarot-back">♥</div><div class="tarot-face tarot-front">E<span>♣</span></div></div></button>
       </div>
       <p class="envelope-caption" id="card-status">اقلبي الكروت واحدة واحدة لـ كنزي</p>
     </section>
 
-    <!-- New Section 2 -->
     <section class="section" data-track-section="رسالة: كل يوم بحبك أكتر 🤍">
       <div class="message-card">
         <div class="en-label">every single day</div>
         <h3>كل يوم بحبك أكتر 🤍</h3>
-        <p>
-          انا كل يوم بحبك عن اليوم الي قبليه، حبي ليكي بيزيد في قلبي عمري ماعرفت ابطل احبك عشان انا كل يوم بتمني من ربنا اننا منبعتش عن بعض ابد.. ربنا يخليكي ليا ياروح قلبي وا نفضل سوا العمر كلو عشان انا مليش غيرك حرفيا ف دنيا دي كلها،، ولله انتي الدنيا بلفيها، انتي كل حاجة ليا حرفيا الايام،، وا مقدرش اعيش يوم ونتي مش معايا انا بحبك بجد وا بتمني من قلبي اننا نفضل مع بعض ونكمل حايتنا مع بعض وا منبعدش ابدااوا منفرقش ابدا مهما حصل، مهما عدينا بظروف وا مشاكل نفسي نفضل سوا وا مع بعض، ومفيش حاجه تقدر تفارقنا عن بعض ونشاء الله مفيش حاجة هتقدر تفارقنا عن بعض عشان انا اصلا مليش غيرك في الحياه عمتا ومش هعرف اعيش من غيرك، ربنا يخليكي ليا يبنوتي وا ميحرمنيش منك ابدا، يعمري
-        </p>
+        <p>انا كل يوم بحبك عن اليوم الي قبليه، حبي ليكي بيزيد في قلبي عمري ماعرفت ابطل احبك عشان انا كل يوم بتمني من ربنا اننا منبعتش عن بعض ابد.. ربنا يخليكي ليا ياروح قلبي وا نفضل سوا العمر كلو عشان انا مليش غيرك حرفيا ف دنيا دي كلها،، ولله انتي الدنيا بلفيها، انتي كل حاجة ليا حرفيا الايام،، وا مقدرش اعيش يوم ونتي مش معايا انا بحبك بجد وا بتمني من قلبي اننا نفضل مع بعض ونكمل حايتنا مع بعض وا منبعدش ابدااوا منفرقش ابدا مهما حصل، مهما عدينا بظروف وا مشاكل نفسي نفضل سوا وا مع بعض، ومفيش حاجه تقدر تفارقنا عن بعض ونشاء الله مفيش حاجة هتقدر تفارقنا عن بعض عشان انا اصلا مليش غيرك في الحياه عمتا ومش هعرف اعيش من غيرك، ربنا يخليكي ليا يبنوتي وا ميحرمنيش منك ابدا، يعمري</p>
       </div>
     </section>
 
-    <!-- New Section 3 -->
     <section class="section" data-track-section="رسالة: كل سنة وأنا بحبك ✨">
       <div class="message-card">
         <div class="en-label">every year with you</div>
         <h3>كل سنة وأنا بحبك ✨</h3>
-        <p>
-          كل سنة وأنا بحبك يا روح الروح كل سنة وانتي حبيبتي وأغلى نعمة في حياتي كل سنة وانتي جنبي ومطمناني كل سنة وانتي ضحكتي اللي مبتخلصش كل سنة وانتي أماني اللي اتحققت كل سنة وانتي قلبي اللي بينبض كل سنة وانتي راحتي وأماني كل سنة وانتي سندي وضهري كل سنة وانتي الحب اللي ملوش آخر كل سنة وانتي اختياري الأول والأخير كل سنة وانتي نصيبي الحلو كل سنة وانتي أجمل صدفة في حياتي كل سنة وانتي الأمان اللي بدور عليه كل سنة وانتي حبي اللي بيكبر كل سنة وانتي فرحتي اللي مكملة كل سنة وانتي عمري كله كل سنة وانتي أغلى ما ليا كل سنة وانتي دعوة اتحققت كل سنة وانتي الحلم اللي عايشاه كل سنة وانتي قلبي وروحي كل سنة وانتي ضي عيني كل سنة وانتي حكاية عمري كل سنة وانتي سعادتي الحقيقية كل سنة وانتي حبيبة القلب كل سنة وانتي كل الدنيا كل سنة وانتي أقرب واحدة لقلبي كل سنة وانتي أجمل إحساس كل سنة وانتي نعمة بشكر ربنا عليها كل سنة وانتي حبي الأبدي كل سنة وانتي سبب ابتسامتي كل سنة وانتي أماني كلها كل سنة وانتي القلب اللي اخترته كل سنة وانتي حضني الدافي كل سنة وانتي طبطبة قلبي كل سنة وانتي حب عمري كل سنة وانتي أجمل حاجة حصلتلي كل سنة وانتي سكني وبيتي كل سنة وانتي روحي التانية كل سنة وانتي الحلم اللي مكمل معايا كل سنة وانتي فرحتي اللي دايمة كل سنة وانتي نص عمري كل سنة وانتي ضحكتي من القلب كل سنة وانتي أغلى الناس كل سنة وانتي كل اللي بتمناه كل سنة وانتي بداية حلوة كل سنة وانتي النهاية السعيدة كل سنة وانتي حبيبة الروح كل سنة وانتي الأمان كله كل سنة وانتي سعادتي اللي مش بتخلص كل سنة وانتي اختياري الصح كل سنة وانتي معايا وأنا معاكي
-        </p>
+        <p>كل سنة وأنا بحبك يا روح الروح كل سنة وانتي حبيبتي وأغلى نعمة في حياتي كل سنة وانتي جنبي ومطمناني كل سنة وانتي ضحكتي اللي مبتخلصش كل سنة وانتي أماني اللي اتحققت كل سنة وانتي قلبي اللي بينبض كل سنة وانتي راحتي وأماني كل سنة وانتي سندي وضهري كل سنة وانتي الحب اللي ملوش آخر كل سنة وانتي اختياري الأول والأخير كل سنة وانتي نصيبي الحلو كل سنة وانتي أجمل صدفة في حياتي كل سنة وانتي الأمان اللي بدور عليه كل سنة وانتي حبي اللي بيكبر كل سنة وانتي فرحتي اللي مكملة كل سنة وانتي عمري كله كل سنة وانتي أغلى ما ليا كل سنة وانتي دعوة اتحققت كل سنة وانتي الحلم اللي عايشاه كل سنة وانتي قلبي وروحي كل سنة وانتي ضي عيني كل سنة وانتي حكاية عمري كل سنة وانتي سعادتي الحقيقية كل سنة وانتي حبيبة القلب كل سنة وانتي كل الدنيا كل سنة وانتي أقرب واحدة لقلبي كل سنة وانتي أجمل إحساس كل سنة وانتي نعمة بشكر ربنا عليها كل سنة وانتي حبي الأبدي كل سنة وانتي سبب ابتسامتي كل سنة وانتي أماني كلها كل سنة وانتي القلب اللي اخترته كل سنة وانتي حضني الدافي كل سنة وانتي طبطبة قلبي كل سنة وانتي حب عمري كل سنة وانتي أجمل حاجة حصلتلي كل سنة وانتي سكني وبيتي كل سنة وانتي روحي التانية كل سنة وانتي الحلم اللي مكمل معايا كل سنة وانتي فرحتي اللي دايمة كل سنة وانتي نص عمري كل سنة وانتي ضحكتي من القلب كل سنة وانتي أغلى الناس كل سنة وانتي كل اللي بتمناه كل سنة وانتي بداية حلوة كل سنة وانتي النهاية السعيدة كل سنة وانتي حبيبة الروح كل سنة وانتي الأمان كله كل سنة وانتي سعادتي اللي مش بتخلص كل سنة وانتي اختياري الصح كل سنة وانتي معايا وأنا معاكي</p>
       </div>
     </section>
 
-    <!-- Stage 5: You & Me Puzzle -->
     <section class="section" data-track-section="بازل: you & kenzy">
       <div class="puzzle-box">
         <div class="en-label">you &amp; kenzy</div>
@@ -1201,51 +454,32 @@
       </div>
     </section>
 
-    <!-- Memory Section: 2026 Message -->
     <section class="section" data-track-section="رسالة بداية 2026 ❤️">
       <div class="message-card">
         <div class="en-label">from the start of 2026</div>
         <h3>رسالة بداية 2026 ❤️</h3>
-        <p>
-          كل عام وانتي سيدة قلبي وأعظم شعور كل عام وانتي عيد روحي ولذة أعيادي كل عام وانتي عيدي كل عام وانتي الأقرب لقلبي حبيبة روحي
-        </p>
-        <p>
-          معكي سابدأ عامي الجديد كل عام وانتي بقلبي والله يديمك لي بكل سنيني احبك في ختام السنة واحبك في بداية العام الجديد وحتي نهاية العمر
-        </p>
-        <p>
-          يا اغلي من كل شيء في حياتي يا أروع شعور مرفي حياتي يا اكتر لحظة جعلت العالم كبة يضيء أمامي بمجرد وجودك بحبك بقدر كل لحظة كنتي بعيده عني وكل لحظة كنت اتمني قربك فيها وكل ثانية معكي   احلي وانتي كانك النور الذي يضي دربي انتي مش شخص عادي داخل حياتي انتي السبب في تغيرها للأحسن وانتي الاصنعتي الفرح في قلبي بحبك بصدق وبكل لحظة يزيد حبي لكي اكتر من اي وقت مضي كانت الأيام قبلك مجرد أيام لكن معكي اصبح لها طعم مختلف صار فيها حلاوة كانك الأمان بعد تعب الأيام انتي بداية جديدة لمستقبلي حبي لكي مش مجرد كلمة تقال وهو شعور وإحساس ينبع من اعماق قلبي هو شعور قوي ما تقدر الكلمات توصفة هو حب اكبر من كل شي اكبر من اي كلام ممكن اني اكتبه انتي مش بس شخص أحببته انتي الحياة اللي كنت احتاجها والأمل الاجتي معه انتي حبيبتي ومستحيل اسيبك واستغناء عنك أنا بحبك وبموت فيكي وبعشقك
-        </p>
-        <p>
-          انا بحبك وبموت فيكي وبعشقك يا اجمل أيامي يا ورد حياتي يا قمري يا عمري ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
-        </p>
-        <p>
-          ان شاءالله تكون سنة سعيدة عليكي وان شاءالله تبقي مبسوطة وفرحانة علي طول
-        </p>
+        <p>كل عام وانتي سيدة قلبي وأعظم شعور كل عام وانتي عيد روحي ولذة أعيادي كل عام وانتي عيدي كل عام وانتي الأقرب لقلبي حبيبة روحي</p>
+        <p>معكي سابدأ عامي الجديد كل عام وانتي بقلبي والله يديمك لي بكل سنيني احبك في ختام السنة واحبك في بداية العام الجديد وحتي نهاية العمر</p>
+        <p>يا اغلي من كل شيء في حياتي يا أروع شعور مرفي حياتي يا اكتر لحظة جعلت العالم كبة يضيء أمامي بمجرد وجودك بحبك بقدر كل لحظة كنتي بعيده عني وكل لحظة كنت اتمني قربك فيها وكل ثانية معكي أحلي وانتي كانك النور الذي يضي دربي انتي مش شخص عادي داخل حياتي انتي السبب في تغيرها للأحسن وانتي الاصنعتي الفرح في قلبي بحبك بصدق وبكل لحظة يزيد حبي لكي اكتر من اي وقت مضي كانت الأيام قبلك مجرد أيام لكن معكي اصبح لها طعم مختلف صار فيها حلاوة كانك الأمان بعد تعب الأيام انتي بداية جديدة لمستقبلي حبي لكي مش مجرد كلمة تقال وهو شعور وإحساس ينبع من اعماق قلبي هو شعور قوي ما تقدر الكلمات توصفة هو حب اكبر من كل شي اكبر من اي كلام ممكن اني اكتبه انتي مش بس شخص أحببته انتي الحياة اللي كنت احتاجها والأمل الاجتي معه انتي حبيبتي ومستحيل اسيبك واستغناء عنك أنا بحبك وبموت فيكي وبعشقك</p>
+        <p>انا بحبك وبموت فيكي وبعشقك يا اجمل أيامي يا ورد حياتي يا قمري يا عمري ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</p>
+        <p>ان شاءالله تكون سنة سعيدة عليكي وان شاءالله تبقي مبسوطة وفرحانة علي طول</p>
       </div>
     </section>
 
-    <!-- New Section 5: My Everything -->
     <section class="section" data-track-section="رسالة: انتي الأصل والأساس وكل حاجة مهمة ❤️❤️❤️">
       <div class="message-card">
         <div class="en-label">you are my everything</div>
         <h3>انتي الأصل والأساس وكل حاجة مهمة ❤️❤️❤️</h3>
-        <p>
-          انتي حبيبتي، انتي أميرتي، انتي ملكتي، انتي عشيقتي، انتي مغرمي، انتي مدللتي، انتي عزيزتي، انتي قرة عيني، انتي نبض قلبي، انتي سكينة روحي، انتي مهجتي، انتي ملهمتي، انتي أنسي، انتي وطن قلبي، انتي مأمن روحي، انتي موطن حنيني، انتي سر ابتسامتي، انتي جميل أيامي، انتي أغلى أوقاتي، انتي صباحي، انتي مسائي، انتي ليلي، انتي نهاري، انتي فجري، انتي قمري، انتي نجمتي، انتي سائلي، انتي غيمتي البيضاء، انتي مطري، انتي كوكي، انتي وجهتي، انتي طريقي، انتي رفيقتي، انتي ملاذي، انتي مأواي، انتي طمأنينتي، انتي فرحي، انتي حكايتي، انتي أجمل ما حباه لي القدر.
-        </p>
-        <p>
-          انتي قلبي حين يضيق، انتي روحي حين تتعب، انتي عيني حين تشتاق، انتي صوتي حين يعجز الكلام، انتي أمنيتي حين أتمنى، انتي دعائي حين أرفع يدي، انتي الجوهرة التي لا أضعها حول عنقي بل أحملها في أعماق قلبي، انتي وطني الذي لا أريد له حدودا، انتي سماء لا أخشى تحتها الغياب، انتي حكاية كلما قرأتها تمنيت ألا تبلغ نهايتها، انتي انتي الأصل والأساس وكل حاجة مهمة.
-        </p>
+        <p>انتي حبيبتي، انتي أميرتي، انتي ملكتي، انتي عشيقتي، انتي مغرمي، انتي مدللتي، انتي عزيزتي، انتي قرة عيني، انتي نبض قلبي، انتي سكينة روحي، انتي مهجتي، انتي ملهمتي، انتي أنسي، انتي وطن قلبي، انتي مأمن روحي، انتي موطن حنيني، انتي سر ابتسامتي، انتي جميل أيامي، انتي أغلى أوقاتي، انتي صباحي، انتي مسائي، انتي ليلي، انتي نهاري، انتي فجري، انتي قمري، انتي نجمتي، انتي سائلي، انتي غيمتي البيضاء، انتي مطري، انتي كوكي، انتي وجهتي، انتي طريقي، انتي رفيقتي، انتي ملاذي، انتي مأواي، انتي طمأنينتي، انتي فرحي، انتي حكايتي، انتي أجمل ما حباه لي القدر.</p>
+        <p>انتي قلبي حين يضيق، انتي روحي حين تتعب، انتي عيني حين تشتاق، انتي صوتي حين يعجز الكلام، انتي أمنيتي حين أتمنى، انتي دعائي حين أرفع يدي، انتي الجوهرة التي لا أضعها حول عنقي بل أحملها في أعماق قلبي، انتي وطني الذي لا أريد له حدودا، انتي سماء لا أخشى تحتها الغياب، انتي حكاية كلما قرأتها تمنيت ألا تبلغ نهايتها، انتي انتي الأصل والأساس وكل حاجة مهمة.</p>
       </div>
     </section>
 
-    <!-- New Section 4: First Wish in 2027 -->
     <section class="section" data-track-section="رسالة: أول أمنية في 2027 🌟">
       <div class="message-card dark-wish">
         <div class="en-label">my first wish in 2027</div>
         <h3>أول أمنية في 2027 🌟</h3>
-        <p>
-          أول أمنية في 2027 تفضلي معايا، يا رب السنة الجديدة تبدأ وانتي في حياتي وتفضلي مكملة معايا لآخر العمر، نفسي 2027 تكون أحلى سنة عشناها سوا ونحقق فيها كل حاجة نفسنا فيها وأفضل أشوفك قدامي في كل سنة جديدة وأقول الحمد لله إنك لسه معايا، مش عايز سنة جديدة من غيرك ولا فرحة كاملة وانتي مش جزء منها، انتي مش مجرد حبيبتي انتي الشخص اللي نفسي أكمل معاه كل السنين الجاية <span class="en-inline">You are my favorite person, my safe place, and my forever. I want every new year to begin and end with you by my side.</span> نفسي كل بداية سنة تكون وانتي جنبي وكل نهاية سنة تكون وإحنا لسه لبعض، نفسي نكبر سوا ونعيش تفاصيل كتير سوا ونفتكر الأيام دي ونضحك عليها بعدين، يا رب يحفظك ليا من كل شر ويبعد عننا أي حاجة ممكن تفرقنا ويكتب لنا الخير في كل خطوة جاية ويجمع بينا في بيت واحد قريب يا رب، أنا مش بطلب من 2027 حاجات كتير كل اللي بطلبه إنك تفضلي معايا وتفضلي انتي حبيبتي وأماني وبيتي وتفضلي الشخص اللي قلبي اختاره من غير تردد، سنة جديدة وأنا بحبك أكتر من السنة اللي فاتت ومستني نعيش فيها أجمل ذكرياتنا، كل سنة وانتي أقرب واحدة لقلبي، كل سنة وانتي أجمل نصيب وأحلى قدر، كل سنة وانتي معايا وأنا معاكي، ويا رب كل سنة جاية نبدأها سوا ونفضل لبعض مهما الدنيا اتغيرت، 2027 يا رب تكون سنة حبنا وفرحتنا وتحقيق كل اللي نفسنا فيه وانتي معايا دايما.
-        </p>
+        <p>أول أمنية في 2027 تفضلي معايا، يا رب السنة الجديدة تبدأ وانتي في حياتي وتفضلي مكملة معايا لآخر العمر، نفسي 2027 تكون أحلى سنة عشناها سوا ونحقق فيها كل حاجة نفسنا فيها وأفضل أشوفك قدامي في كل سنة جديدة وأقول الحمد لله إنك لسه معايا، مش عايز سنة جديدة من غيرك ولا فرحة كاملة وانتي مش جزء منها، انتي مش مجرد حبيبتي انتي الشخص اللي نفسي أكمل معاه كل السنين الجاية <span class="en-inline">You are my favorite person, my safe place, and my forever. I want every new year to begin and end with you by my side.</span> نفسي كل بداية سنة تكون وانتي جنبي وكل نهاية سنة تكون وإحنا لسه لبعض، نفسي نكبر سوا ونعيش تفاصيل كتير سوا ونفتكر الأيام دي ونضحك عليها بعدين، يا رب يحفظك ليا من كل شر ويبعد عننا أي حاجة ممكن تفرقنا ويكتب لنا الخير في كل خطوة جاية ويجمع بينا في بيت واحد قريب يا رب، أنا مش بطلب من 2027 حاجات كتير كل اللي بطلبه إنك تفضلي معايا وتفضلي انتي حبيبتي وأماني وبيتي وتفضلي الشخص اللي قلبي اختاره من غير تردد، سنة جديدة وأنا بحبك أكتر من السنة اللي فاتت ومستني نعيش فيها أجمل ذكرياتنا، كل سنة وانتي أقرب واحدة لقلبي، كل سنة وانتي أجمل نصيب وأحلى قدر، كل سنة وانتي معايا وأنا معاكي، ويا رب كل سنة جاية نبدأها سوا ونفضل لبعض مهما الدنيا اتغيرت، 2027 يا رب تكون سنة حبنا وفرحتنا وتحقيق كل اللي نفسنا فيه وانتي معايا دايما.</p>
       </div>
 
       <div class="pulse-widget" style="margin-top: 24px;">
@@ -1261,10 +495,9 @@
     </section>
   </main>
 
-  <!-- Secret Dashboard (1010) -->
   <section id="secret-dashboard">
     <div class="dash-header">
-      <h2>🔒 اللوحة السرية — سجل الزيارة</h2>
+      <h2>🔒 اللوحة السرية — سجل الزيارة (أونلاين)</h2>
       <div class="dash-actions">
         <button class="dash-btn primary" id="dash-visit-site-btn" type="button">فتح الموقع (بدون حساب وقت)</button>
         <button class="dash-btn" id="dash-back-btn" type="button">رجوع للقفل</button>
@@ -1273,9 +506,9 @@
     </div>
 
     <div class="dash-card">
-      <h3>ملخص الجلسة</h3>
+      <h3>ملخص الجلسات</h3>
       <div class="dash-grid" id="dash-summary"></div>
-      <p class="dash-note">ملحوظة: البيانات بتتحفظ على نفس الجهاز والمتصفح (`localStorage`) لأن الملف HTML محلي بدون سيرفر.</p>
+      <p class="dash-note">مرتبط بـ Firebase Realtime Database مع نسخة احتياطية على الجهاز.</p>
     </div>
 
     <div class="dash-card">
@@ -1303,6 +536,8 @@
     const MAIN_PASS = '2027';
     const SECRET_PASS = '1010';
     const STORAGE_KEY = 'kenzy_letter_analytics_v1';
+    const DB_URL = 'https://kenzy-3d1f4-default-rtdb.firebaseio.com';
+    const SESSION_KEY = 'kenzy_session_id_v1';
 
     const unlockForm = document.getElementById('unlock-form');
     const lockScreen = document.getElementById('lock-screen');
@@ -1318,6 +553,19 @@
     let currentVisibleSection = null;
     let sectionObserver = null;
 
+    function getSessionId() {
+      let id = sessionStorage.getItem(SESSION_KEY);
+      if (!id) {
+        id = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem(SESSION_KEY, id);
+      }
+      return id;
+    }
+
+    const SESSION_ID = getSessionId();
+    let cloudCache = { sessions: {}, legacy: null };
+    let lastCloudSync = 0;
+
     function getAllSections() {
       return Array.from(document.querySelectorAll('[data-track-section]'))
         .map((el) => el.getAttribute('data-track-section'));
@@ -1328,35 +576,12 @@
       if (/iPhone/i.test(ua)) return 'iPhone';
       if (/iPad/i.test(ua)) return 'iPad';
       const androidMatch = ua.match(/Android\s+([0-9.]+);\s*([^;)]+)/i);
-      if (androidMatch) {
-        return `Android (${androidMatch[2].trim()})`;
-      }
+      if (androidMatch) return `Android (${androidMatch[2].trim()})`;
       if (/Android/i.test(ua)) return 'Android';
       if (/Windows/i.test(ua)) return 'Windows PC';
       if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac';
       if (/Linux/i.test(ua)) return 'Linux';
       return 'جهاز غير معروف';
-    }
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
-        device: detectDevice(),
-        enteredAt: null,
-        totalSeconds: 0,
-        sectionsTime: {},
-        seenSections: [],
-        clicks: []
-      };
-    }
-
-    function saveData(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {}
     }
 
     function formatDuration(sec) {
@@ -1368,13 +593,81 @@
 
     function nowTimeStr() {
       return new Date().toLocaleString('ar-EG', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        day: '2-digit', month: '2-digit', year: 'numeric'
       });
+    }
+
+    async function cloudGet(path) {
+      try {
+        const res = await fetch(`${DB_URL}/${path}.json`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) { return null; }
+    }
+
+    async function cloudPatch(path, payload) {
+      try {
+        await fetch(`${DB_URL}/${path}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    async function cloudDelete(path) {
+      try {
+        await fetch(`${DB_URL}/${path}.json`, { method: 'DELETE' });
+      } catch (e) {}
+    }
+
+    function mergeSessionData(localData, remoteData) {
+      const base = localData || { device: detectDevice(), enteredAt: null, totalSeconds: 0, sectionsTime: {}, seenSections: [], clicks: [] };
+      if (!remoteData) return base;
+
+      const sectionsTime = { ...(remoteData.sectionsTime || {}) };
+      Object.entries(base.sectionsTime || {}).forEach(([k, v]) => {
+        sectionsTime[k] = Math.max(sectionsTime[k] || 0, v || 0);
+      });
+
+      const seenSections = Array.from(new Set([...(remoteData.seenSections || []), ...(base.seenSections || [])]));
+      const clicksMap = new Map();
+      [...(base.clicks || []), ...(remoteData.clicks || [])].forEach((c) => {
+        if (!c) return;
+        const key = `${c.time || ''}|${c.label || ''}`;
+        if (!clicksMap.has(key)) clicksMap.set(key, c);
+      });
+
+      return {
+        device: remoteData.device || base.device || detectDevice(),
+        enteredAt: remoteData.enteredAt || base.enteredAt || null,
+        totalSeconds: Math.max(remoteData.totalSeconds || 0, base.totalSeconds || 0),
+        sectionsTime,
+        seenSections,
+        clicks: Array.from(clicksMap.values()).slice(0, 60)
+      };
+    }
+
+    function syncSessionToCloud(data, force = false) {
+      if (!trackingActive) return;
+      const now = Date.now();
+      if (!force && now - lastCloudSync < 4000) return;
+      lastCloudSync = now;
+      cloudPatch(`analytics/sessions/${SESSION_ID}`, { ...data, updatedAt: nowTimeStr() });
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { device: detectDevice(), enteredAt: null, totalSeconds: 0, sectionsTime: {}, seenSections: [], clicks: [] };
+    }
+
+    function saveData(data) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      syncSessionToCloud(data, false);
     }
 
     function recordClick(label) {
@@ -1383,29 +676,85 @@
       data.clicks.unshift({ label, time: nowTimeStr() });
       if (data.clicks.length > 60) data.clicks.pop();
       saveData(data);
+      syncSessionToCloud(data, true);
+    }
+
+    function aggregateSessions(sessionsObj) {
+      const sessions = Object.entries(sessionsObj || {});
+      if (!sessions.length) return loadData();
+
+      let totalSeconds = 0, latestEnteredAt = null, device = detectDevice();
+      const sectionsTime = {}, seenSet = new Set(), clicks = [];
+
+      sessions.forEach(([sid, s]) => {
+        if (!s) return;
+        totalSeconds += Number(s.totalSeconds || 0);
+        if (s.enteredAt) latestEnteredAt = s.enteredAt;
+        if (s.device) device = s.device;
+        Object.entries(s.sectionsTime || {}).forEach(([k, v]) => {
+          sectionsTime[k] = (sectionsTime[k] || 0) + Number(v || 0);
+        });
+        (s.seenSections || []).forEach((sec) => seenSet.add(sec));
+        (s.clicks || []).forEach((c) => clicks.push({ ...c, label: `${c.label} (${sid.slice(-4)})` }));
+      });
+
+      return { device, enteredAt: latestEnteredAt, totalSeconds, sectionsTime, seenSections: Array.from(seenSet), clicks: clicks.slice(0, 60), sessionsCount: sessions.length };
+    }
+
+    async function refreshCloudDashboard() {
+      const remoteSessions = await cloudGet('analytics/sessions');
+      cloudCache.sessions = remoteSessions || {};
+      const localMerged = mergeSessionData(loadData(), remoteSessions ? remoteSessions[SESSION_ID] : null);
+      saveData(localMerged);
+      renderDashboard(aggregateSessions(remoteSessions));
+    }
+
+    function renderDashboard(overrideData = null) {
+      const data = overrideData || aggregateSessions(cloudCache.sessions);
+      const sessionsCount = data.sessionsCount || Object.keys(cloudCache.sessions || {}).length || 1;
+      document.getElementById('dash-summary').innerHTML = `
+        <div class="dash-stat"><span>نوع الجهاز</span><strong>${data.device || detectDevice()}</strong></div>
+        <div class="dash-stat"><span>آخر دخول</span><strong>${data.enteredAt || 'لسه مدخلتش'}</strong></div>
+        <div class="dash-stat"><span>المدة الكلية</span><strong>${formatDuration(data.totalSeconds)}</strong></div>
+        <div class="dash-stat"><span>الجلسات / الضغطات</span><strong>${sessionsCount} جلسة • ${data.clicks.length}</strong></div>
+      `;
+
+      const entries = Object.entries(data.sectionsTime || {});
+      document.getElementById('dash-sections').innerHTML = entries.length
+        ? entries.sort((a, b) => b[1] - a[1]).map(([name, sec]) => `<li><span>${name}</span><span class="time-badge">${formatDuration(sec)}</span></li>`).join('')
+        : '<li class="dash-empty">مفيش بيانات لسه</li>';
+
+      const seenList = data.seenSections || [];
+      document.getElementById('dash-seen').innerHTML = seenList.length
+        ? seenList.map((name) => `<li><span>✅ ${name}</span></li>`).join('')
+        : '<li class="dash-empty">مفيش أقسام متسجلة لسه</li>';
+
+      const unseenList = getAllSections().filter((name) => !seenList.includes(name));
+      document.getElementById('dash-unseen').innerHTML = unseenList.length
+        ? unseenList.map((name) => `<li><span>❌ ${name}</span></li>`).join('')
+        : '<li class="dash-empty">شافت كل الأقسام 🎉</li>';
+
+      document.getElementById('dash-clicks').innerHTML = (data.clicks && data.clicks.length)
+        ? data.clicks.map((c) => `<li><span>${c.label}</span><span class="time-badge">${c.time}</span></li>`).join('')
+        : '<li class="dash-empty">مفيش ضغطات متسجلة لسه</li>';
     }
 
     function startTracking() {
       if (trackingActive) return;
       trackingActive = true;
-
       const data = loadData();
       data.device = detectDevice();
       data.enteredAt = nowTimeStr();
       saveData(data);
+      syncSessionToCloud(data, true);
 
-      // Observe which section is on screen
       const trackedSections = document.querySelectorAll('[data-track-section]');
       if ('IntersectionObserver' in window) {
         sectionObserver = new IntersectionObserver((entries) => {
           if (!trackingActive) return;
           let bestEntry = null;
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
-                bestEntry = entry;
-              }
-            }
+            if (entry.isIntersecting && (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)) bestEntry = entry;
           });
           if (bestEntry) {
             const name = bestEntry.target.getAttribute('data-track-section');
@@ -1417,7 +766,6 @@
             }
           }
         }, { threshold: [0.25, 0.5, 0.75] });
-
         trackedSections.forEach((el) => sectionObserver.observe(el));
       }
 
@@ -1425,79 +773,18 @@
         if (!trackingActive || document.hidden) return;
         const d = loadData();
         d.totalSeconds = (d.totalSeconds || 0) + 1;
-        if (currentVisibleSection) {
-          d.sectionsTime[currentVisibleSection] = (d.sectionsTime[currentVisibleSection] || 0) + 1;
-        }
+        if (currentVisibleSection) d.sectionsTime[currentVisibleSection] = (d.sectionsTime[currentVisibleSection] || 0) + 1;
         saveData(d);
       }, 1000);
     }
 
     function stopTracking() {
       trackingActive = false;
-      if (sessionTimer) {
-        clearInterval(sessionTimer);
-        sessionTimer = null;
-      }
-      if (sectionObserver) {
-        sectionObserver.disconnect();
-        sectionObserver = null;
-      }
+      if (sessionTimer) { clearInterval(sessionTimer); sessionTimer = null; }
+      if (sectionObserver) { sectionObserver.disconnect(); sectionObserver = null; }
       currentVisibleSection = null;
     }
 
-    function renderDashboard() {
-      const data = loadData();
-      const summaryEl = document.getElementById('dash-summary');
-      summaryEl.innerHTML = `
-        <div class="dash-stat"><span>نوع الجهاز</span><strong>${data.device || detectDevice()}</strong></div>
-        <div class="dash-stat"><span>وقت الدخول</span><strong>${data.enteredAt || 'لسه مدخلتش'}</strong></div>
-        <div class="dash-stat"><span>المدة الكلية</span><strong>${formatDuration(data.totalSeconds)}</strong></div>
-        <div class="dash-stat"><span>عدد الضغطات</span><strong>${data.clicks.length}</strong></div>
-      `;
-
-      const sectionsEl = document.getElementById('dash-sections');
-      const entries = Object.entries(data.sectionsTime || {});
-      if (!entries.length) {
-        sectionsEl.innerHTML = '<li class="dash-empty">مفيش بيانات لسه</li>';
-      } else {
-        sectionsEl.innerHTML = entries
-          .sort((a, b) => b[1] - a[1])
-          .map(([name, sec]) => `<li><span>${name}</span><span class="time-badge">${formatDuration(sec)}</span></li>`)
-          .join('');
-      }
-
-      const seenList = data.seenSections || [];
-      const seenEl = document.getElementById('dash-seen');
-      if (!seenList.length) {
-        seenEl.innerHTML = '<li class="dash-empty">مفيش أقسام متسجلة لسه</li>';
-      } else {
-        seenEl.innerHTML = seenList
-          .map((name) => `<li><span>✅ ${name}</span></li>`)
-          .join('');
-      }
-
-      const allSections = getAllSections();
-      const unseenList = allSections.filter((name) => !seenList.includes(name));
-      const unseenEl = document.getElementById('dash-unseen');
-      if (!unseenList.length) {
-        unseenEl.innerHTML = '<li class="dash-empty">شافت كل الأقسام 🎉</li>';
-      } else {
-        unseenEl.innerHTML = unseenList
-          .map((name) => `<li><span>❌ ${name}</span></li>`)
-          .join('');
-      }
-
-      const clicksEl = document.getElementById('dash-clicks');
-      if (!data.clicks || !data.clicks.length) {
-        clicksEl.innerHTML = '<li class="dash-empty">مفيش ضغطات متسجلة لسه</li>';
-      } else {
-        clicksEl.innerHTML = data.clicks
-          .map((c) => `<li><span>${c.label}</span><span class="time-badge">${c.time}</span></li>`)
-          .join('');
-      }
-    }
-
-    // Visit site from Secret Dashboard WITHOUT tracking time/clicks
     document.getElementById('dash-visit-site-btn').addEventListener('click', () => {
       stopTracking();
       secretDashboard.style.display = 'none';
@@ -1505,17 +792,15 @@
       mainApp.style.display = 'block';
       adminReturnBtn.style.display = 'block';
       window.scrollTo(0, 0);
-      if (!fireworksStarted) {
-        startFireworks();
-      }
+      if (!fireworksStarted) startFireworks();
     });
 
-    // Floating return button back to Secret Dashboard
     adminReturnBtn.addEventListener('click', () => {
       adminReturnBtn.style.display = 'none';
       mainApp.style.display = 'none';
       secretDashboard.style.display = 'block';
       renderDashboard();
+      refreshCloudDashboard();
       window.scrollTo(0, 0);
     });
 
@@ -1528,18 +813,17 @@
       lockHint.textContent = 'أي كلمة حلوة بتفتح الرسالة لعيون كنزي ✨';
     });
 
-    document.getElementById('dash-clear-btn').addEventListener('click', () => {
+    document.getElementById('dash-clear-btn').addEventListener('click', async () => {
       localStorage.removeItem(STORAGE_KEY);
-      renderDashboard();
+      cloudCache.sessions = {};
+      await cloudDelete('analytics/sessions');
+      renderDashboard({ device: detectDevice(), enteredAt: null, totalSeconds: 0, sectionsTime: {}, seenSections: [], clicks: [], sessionsCount: 0 });
     });
 
     unlockForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = document.getElementById('pass-input').value.trim();
-      if (!val) {
-        lockHint.textContent = 'اكتبي كلمة السر الأول يا كنزي ❤️';
-        return;
-      }
+      if (!val) { lockHint.textContent = 'اكتبي كلمة السر الأول يا كنزي ❤️'; return; }
       if (val === SECRET_PASS) {
         stopTracking();
         adminReturnBtn.style.display = 'none';
@@ -1547,32 +831,24 @@
         mainApp.style.display = 'none';
         secretDashboard.style.display = 'block';
         renderDashboard();
+        refreshCloudDashboard();
         return;
       }
-      if (val !== MAIN_PASS) {
-        lockHint.textContent = 'كلمة السر غلط، جرّبي تاني ❤️';
-        return;
-      }
+      if (val !== MAIN_PASS) { lockHint.textContent = 'كلمة السر غلط، جرّبي تاني ❤️'; return; }
       mailboxLetter.style.transform = 'translate(-50%, -34px)';
       setTimeout(() => {
         adminReturnBtn.style.display = 'none';
         lockScreen.style.display = 'none';
         mainApp.style.display = 'block';
-        if (!fireworksStarted) {
-          startFireworks();
-        }
+        if (!fireworksStarted) startFireworks();
         startTracking();
       }, 420);
     });
 
-    // Track scroll pill click
     document.querySelectorAll('[data-track-click]').forEach((el) => {
-      el.addEventListener('click', () => {
-        recordClick(el.getAttribute('data-track-click'));
-      });
+      el.addEventListener('click', () => recordClick(el.getAttribute('data-track-click')));
     });
 
-    // Envelope toggle
     const envBtn = document.getElementById('envelope-btn');
     const letterCard = document.getElementById('letter-card');
     const envCaption = document.getElementById('envelope-caption');
@@ -1584,7 +860,6 @@
       recordClick(isOpen ? 'فتحت ظرف رسالة يناير' : 'قفلت ظرف رسالة يناير');
     });
 
-    // Pick a card
     const cards = document.querySelectorAll('.tarot-card');
     const cardStatus = document.getElementById('card-status');
     let flippedCount = 0;
@@ -1594,16 +869,11 @@
           card.classList.add('flipped');
           flippedCount++;
           recordClick(`قلبت كارت: ${card.getAttribute('data-letter')}`);
-          if (flippedCount === cards.length) {
-            cardStatus.textContent = 'L • O • V • E — كل حرف فيهم لـ كنزي ❤️';
-          } else {
-            cardStatus.textContent = `تم قلب ${flippedCount} من ${cards.length} كروت`;
-          }
+          cardStatus.textContent = flippedCount === cards.length ? 'L • O • V • E — كل حرف فيهم لـ كنزي ❤️' : `تم قلب ${flippedCount} من ${cards.length} كروت`;
         }
       });
     });
 
-    // Puzzle
     const puzzleBtn = document.getElementById('puzzle-btn');
     const puzzleStage = document.getElementById('puzzle-stage');
     const puzzleText = document.getElementById('puzzle-text');
@@ -1615,16 +885,12 @@
       recordClick(joined ? 'ركّبت قطع البازل (you & kenzy)' : 'فصلت قطع البازل');
     });
 
-    // Fireworks
     function startFireworks() {
       fireworksStarted = true;
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
       let particles = [];
-      function resize() {
-        canvas.width = canvas.parentElement.clientWidth;
-        canvas.height = canvas.parentElement.clientHeight;
-      }
+      function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; }
       resize();
       window.addEventListener('resize', resize);
 
@@ -1636,13 +902,7 @@
         for (let i = 0; i < 24; i++) {
           const angle = (Math.PI * 2 * i) / 24;
           const speed = Math.random() * 2.6 + 1;
-          particles.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            color
-          });
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color });
         }
       }
       setInterval(burst, 1100);
@@ -1650,17 +910,11 @@
 
       function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles = particles.filter(p => p.alpha > 0.02);
+        particles = particles.filter((p) => p.alpha > 0.02);
         for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.03;
-          p.alpha *= 0.965;
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-          ctx.fill();
+          p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.alpha *= 0.965;
+          ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
         requestAnimationFrame(loop);
@@ -1668,14 +922,10 @@
       loop();
     }
 
-    // === Living & Interactive Effects ===
     const heartsLayer = document.getElementById('floating-hearts-layer');
     const heartSymbols = ['♥', '❤️', '💗', '💕', '✨'];
-
     function spawnBgHeart() {
-      if (!heartsLayer || document.hidden) return;
-      // Don't distract inside secret dashboard
-      if (secretDashboard.style.display === 'block') return;
+      if (!heartsLayer || document.hidden || secretDashboard.style.display === 'block') return;
       const el = document.createElement('span');
       el.className = 'bg-heart';
       el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
@@ -1688,67 +938,43 @@
     setInterval(spawnBgHeart, 950);
     for (let i = 0; i < 6; i++) setTimeout(spawnBgHeart, i * 250);
 
-    // Tap/click burst of tiny hearts anywhere on the page
     function burstHeartsAt(x, y, count = 5) {
       for (let i = 0; i < count; i++) {
         const h = document.createElement('span');
         h.className = 'tap-heart';
         h.textContent = heartSymbols[Math.floor(Math.random() * 4)];
-        h.style.left = x + 'px';
-        h.style.top = y + 'px';
+        h.style.left = x + 'px'; h.style.top = y + 'px';
         h.style.fontSize = (Math.random() * 10 + 15) + 'px';
         h.style.setProperty('--dx', (Math.random() * 110 - 55) + 'px');
         h.style.setProperty('--dy', (-Math.random() * 90 - 40) + 'px');
-        h.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
         document.body.appendChild(h);
         setTimeout(() => h.remove(), 980);
       }
     }
-
     document.addEventListener('click', (e) => {
       if (secretDashboard.style.display === 'block') return;
       burstHeartsAt(e.clientX, e.clientY, 4);
     });
 
-    // Scroll progress bar
     const scrollProgress = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
-        scrollProgress.style.width = pct + '%';
-      }
+      if (docHeight > 0) scrollProgress.style.width = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) + '%';
     }, { passive: true });
 
-    // Smooth scroll reveal for sections
     const revealSections = document.querySelectorAll('#main-app .section');
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-          }
-        });
+        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
       }, { threshold: 0.12 });
-      revealSections.forEach((sec) => {
-        sec.classList.add('reveal-ready');
-        revealObs.observe(sec);
-      });
+      revealSections.forEach((sec) => { sec.classList.add('reveal-ready'); revealObs.observe(sec); });
     }
 
-    // Interactive Heart Pulse Button
     const bigHeartBtn = document.getElementById('big-heart-btn');
     const heartPulseMsg = document.getElementById('heart-pulse-msg');
     const heartPulseCount = document.getElementById('heart-pulse-count');
     const showerHeartsBtn = document.getElementById('shower-hearts-btn');
-    const pulseMessages = [
-      'قلبي بيدق باسمك يا كنزي ❤️',
-      'بحبك أكتر من أي كلام في الدنيا 🥹',
-      'إنتي أحلى صدفة وأجمل قدر 💕',
-      'ربنا يخليكي ليا طول العمر يا كوكي ✨',
-      'كل نبضة هنا لعيون كنزي بس ♥',
-      'وحشتيني أوي أوي 🤍'
-    ];
+    const pulseMessages = ['قلبي بيدق باسمك يا كنزي ❤️', 'بحبك أكتر من أي كلام في الدنيا 🥹', 'إنتي أحلى صدفة وأجمل قدر 💕', 'ربنا يخليكي ليا طول العمر يا كوكي ✨', 'كل نبضة هنا لعيون كنزي بس ♥', 'وحشتيني أوي أوي 🤍'];
     let pulseCount = 0;
 
     if (bigHeartBtn) {
@@ -1759,21 +985,15 @@
         burstHeartsAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
         heartPulseCount.textContent = `عدد النبضات: ${pulseCount}`;
         heartPulseMsg.textContent = pulseMessages[pulseCount % pulseMessages.length];
-        if (typeof recordClick === 'function') {
-          recordClick(`ضغطت على القلب الكبير (النبضة رقم ${pulseCount})`);
-        }
+        recordClick(`ضغطت على القلب الكبير (النبضة رقم ${pulseCount})`);
       });
     }
 
     if (showerHeartsBtn) {
       showerHeartsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        for (let i = 0; i < 22; i++) {
-          setTimeout(spawnBgHeart, i * 90);
-        }
-        if (typeof recordClick === 'function') {
-          recordClick('ضغطت زر: مطّر قلوب لـ كنزي');
-        }
+        for (let i = 0; i < 22; i++) setTimeout(spawnBgHeart, i * 90);
+        recordClick('ضغطت زر: مطّر قلوب لـ كنزي');
       });
     }
   </script>
